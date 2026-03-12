@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Experiment 5</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header>
+<h1>Experiment 5</h1>
+</header>
+
+<div class="container">
+
+<section>
+<h2>Aim</h2>
+<p>Use JavaScript Fetch API to communicate with backend.</p>
+</section>
+
+<section>
+<h2>Theory</h2>
+<p>
+Machine learning web systems typically follow a three‑layer architecture:
+frontend (HTML/JS), backend (Flask API), and data/model layer.
+The backend loads ML models and exposes prediction endpoints.
+</p>
+</section>
+
+<section>
+<h2>Software Requirements</h2>
+<ul>
+<li>Python 3.10+</li>
+<li>Flask</li>
+<li>MongoDB / scikit‑learn / JS libraries</li>
+<li>VS Code</li>
+<li>Browser</li>
+</ul>
+</section>
+
+<section>
+<h2>Procedure</h2>
+<pre>
+1. Create project folder
+2. Create virtual environment
+3. Install required libraries
+4. Write Python Flask application
+5. Run server
+6. Test API using browser or Postman
+</pre>
+</section>
+
+<section>
+<h2>Example Code</h2>
+<pre>
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+@app.route("/")
+def home():
+    return "Flask ML API Running"
+
+@app.route("/predict", methods=["POST"])
+def predict():
+    data = request.json
+    features = data["features"]
+    prediction = sum(features)  # demo logic
+    return jsonify({"prediction": prediction})
+
+if __name__ == "__main__":
+    app.run(debug=True)
+</pre>
+</section>
+
+<section>
+<h2>How to Run</h2>
+<pre>
+python -m venv venv
+venv\Scripts\activate
+pip install flask pymongo scikit-learn numpy pandas
+python app.py
+</pre>
+</section>
+
+</div>
+</body>
+</html>
